@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Victor Ryan — Portfólio Interativo | NakSource</title>
+<meta name="description" content="Portfólio interativo de Victor Ryan (Nak): sites, apps, jogos e o universo Nexora. NakSource, Toledo-PR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606; --bg2:#0d0d0d; --ink:#f4f1ec; --mut:#a49e94;
+  --red:#e10600; --red2:#8f0400; --line:rgba(244,241,236,.14);
+  --paper:#f2efe9; --paper-ink:#111;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--red);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:2.25rem}
+img{display:block;max-width:100%}
+.anton{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+@media(min-width:900px){.wrap{width:min(1240px,100% - 5rem)}}
+
+/* ---------- preloader ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;transition:opacity .35s,visibility .35s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .num{font-family:Anton,sans-serif;font-size:clamp(4rem,16vw,9rem);color:var(--ink);line-height:1}
+#loader .num em{font-style:normal;color:var(--red)}
+#loader .bar{width:min(320px,70vw);height:2px;background:#262626;margin:1.2rem auto 0;overflow:hidden;border-radius:2px}
+#loader .bar i{display:block;height:100%;width:0;background:var(--red)}
+#loader p{text-align:center;color:var(--mut);font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;margin-top:1rem}
+
+/* ---------- cursor / progress ---------- */
+#cursor{position:fixed;z-index:150;width:14px;height:14px;border-radius:50%;background:var(--red);pointer-events:none;
+  transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:difference;display:none}
+#cursor.big{width:64px;height:64px;background:#fff}
+@media(pointer:fine){#cursor{display:block}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:140}
+#dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:90;display:none;flex-direction:column;gap:.9rem}
+@media(min-width:900px){#dots{display:flex}}
+#dots button{width:26px;height:26px;min-height:26px;display:grid;place-items:center}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(244,241,236,.35);transition:.3s;display:block}
+#dots button.on i{background:var(--red);transform:scale(1.7)}
+
+/* ---------- top bar ---------- */
+header{position:fixed;inset:0 0 auto;z-index:100;mix-blend-mode:difference;color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1rem;gap:1rem}
+.brand{font-family:Anton,sans-serif;font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase}
+.brand b{color:var(--red);font-weight:400}
+nav{display:none;gap:2rem;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+@media(min-width:820px){nav{display:flex}}
+nav a{padding:.5rem 0;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:.2rem;height:2px;width:0;background:var(--red);transition:width .3s}
+nav a:hover::after{width:100%}
+.avail{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;display:flex;align-items:center;gap:.5rem}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(225,6,0,.55)}50%{box-shadow:0 0 0 8px rgba(225,6,0,0)}}
+
+/* ---------- hero (flyer) ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:clip;
+  background:radial-gradient(60% 45% at 50% 38%,rgba(225,6,0,.20),transparent 70%),var(--bg);padding:6.5rem 0 3rem}
+.hero .ghost{position:absolute;inset:auto 0;top:9%;text-align:center;font-family:Anton,sans-serif;text-transform:uppercase;
+  font-size:clamp(4.2rem,17.5vw,17rem);line-height:.9;white-space:nowrap;
+  background:linear-gradient(180deg,#ff1a12,var(--red) 45%,#4d0200);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 34px rgba(225,6,0,.25))}
+.hero-grid{position:relative;z-index:2;display:grid;gap:2rem;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1fr auto 1fr}}
+.hello{font-family:Caveat,cursive;font-size:clamp(1.7rem,3.4vw,2.4rem);color:var(--ink);transform:rotate(-3deg)}
+.hero h1{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(3.2rem,8.5vw,6.2rem);line-height:.95;margin:.3rem 0 .8rem}
+.hero h1 span{display:block}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.role{color:var(--red);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;line-height:1.7}
+.hero .bio{color:var(--mut);line-height:1.75;margin-top:1rem;max-width:34ch;font-size:.98rem}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:700;font-size:.85rem;
+  letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);transition:.3s;min-height:48px}
+.btn.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn.solid:hover{background:#ff1a12;border-color:#ff1a12}
+.ouro{position:relative;justify-self:center;width:min(80vw,400px)}
+.ouro .mare{width:100%;aspect-ratio:3/4.1;object-fit:cover;object-position:50% 18%;
+  border-radius:999px 999px 26px 26px;
+  box-shadow:0 34px 90px rgba(0,0,0,.85),0 0 0 1px rgba(244,241,236,.14),0 0 80px rgba(56,150,255,.30)}
+.ouro::before{content:"";position:absolute;inset:-4% -5%;border:1px solid rgba(244,241,236,.16);
+  border-radius:999px 999px 34px 34px;pointer-events:none}
+.ouro .badge{position:absolute;right:-9%;bottom:5%;width:96px;height:96px;object-fit:cover;border-radius:50%;
+  border:3px solid var(--bg);box-shadow:0 16px 40px rgba(0,0,0,.7),0 0 0 1px rgba(244,241,236,.25)}
+.ouro .mare-cap{position:absolute;left:50%;bottom:-1.1rem;transform:translateX(-50%);white-space:nowrap;
+  background:#0a1420;border:1px solid rgba(120,190,255,.4);color:#bfe1ff;border-radius:999px;
+  padding:.55rem 1.1rem;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.ouro .mare-cap b{color:#fff}
+.stats{display:grid;gap:1.4rem;justify-self:start}
+@media(min-width:900px){.stats{justify-self:end;text-align:left}}
+.stat{border-bottom:1px solid var(--line);padding-bottom:1rem;min-width:170px}
+.stat b{font-family:Anton,sans-serif;font-weight:400;font-size:2.6rem;color:var(--red);line-height:1}
+.stat>span{display:block;color:var(--mut);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;margin-top:.35rem;line-height:1.6}
+.scroll-hint{position:relative;z-index:2;margin-top:3rem;display:flex;align-items:center;gap:1rem;color:var(--mut);
+  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase}
+.scroll-hint .line{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint .line::after{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;animation:sweep 2.2s ease-in-out infinite}
+@keyframes sweep{0%{transform:scaleX(0)}55%{transform:scaleX(1);transform-origin:left}56%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+
+/* ---------- marquee ---------- */
+.mq-wrap{overflow:clip;padding:1rem 0;margin:-1rem 0}
+.marquee{background:var(--red);color:#fff;overflow:clip;transform:rotate(-1.2deg);width:104%;margin-left:-2%;padding:.85rem 0}
+.marquee .track{display:flex;gap:2.6rem;width:max-content;animation:mq 22s linear infinite;
+  font-family:Anton,sans-serif;text-transform:uppercase;font-size:1.35rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections generic ---------- */
+section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:clamp(2rem,5vw,3.5rem);flex-wrap:wrap}
+.sec-head h2{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(2.6rem,7vw,5rem);line-height:.95}
+.sec-head h2 em{font-style:normal;color:var(--red)}
+.sec-head .idx{color:var(--mut);font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;font-weight:700}
+.sec-head p{color:var(--mut);max-width:38ch;line-height:1.7}
+
+/* ---------- sobre (claro, limpo) ---------- */
+.sobre{background:var(--paper);color:var(--paper-ink);border-radius:2rem 2rem 0 0}
+.sobre .idx{color:#8a857a}
+.sobre .big{font-size:clamp(1.65rem,4.4vw,3.1rem);font-weight:600;line-height:1.32;letter-spacing:-.01em;max-width:22ch}
+.sobre .big .w{opacity:.14}
+.sobre .big .hl{color:var(--red)}
+.sobre-grid{display:grid;gap:3rem}
+@media(min-width:900px){.sobre-grid{grid-template-columns:1.5fr 1fr;align-items:start}}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chips span{border:1.5px solid #111;border-radius:999px;padding:.5rem 1rem;font-size:.8rem;font-weight:600;transition:.25s;cursor:default}
+.chips span:hover{background:#111;color:var(--paper);transform:translateY(-3px) rotate(-1.5deg)}
+.sobre .mini{color:#5c574d;line-height:1.75;margin-top:1.4rem;max-width:44ch}
+
+/* ---------- projetos (stack) ---------- */
+.projetos{background:var(--paper);color:var(--paper-ink);padding-top:1rem}
+.projetos .idx{color:#8a857a}
+.stack{display:grid;gap:1.4rem}
+.card{position:sticky;border-radius:1.6rem;padding:clamp(1.6rem,4.5vw,3rem);min-height:min(72svh,560px);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:clip;color:#fff;
+  box-shadow:0 -18px 50px rgba(0,0,0,.28);transform-origin:center top;filter:brightness(1)}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.card .num{font-family:Anton,sans-serif;font-size:clamp(3rem,8vw,5.5rem);line-height:1;opacity:.92}
+.card .tag{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;font-weight:700;border:1px solid rgba(255,255,255,.4);
+  padding:.5rem .9rem;border-radius:999px;text-align:center}
+.card h3{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(2.4rem,7vw,4.6rem);line-height:.95;margin-top:2.2rem}
+.card p{color:rgba(255,255,255,.78);line-height:1.75;max-width:52ch;margin-top:1rem;font-size:1rem}
+.card .meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.card .meta span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.12);padding:.45rem .8rem;border-radius:999px}
+.card .go{align-self:flex-end;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);
+  display:grid;place-items:center;font-size:1.3rem;transition:.3s;margin-top:1.4rem}
+.card:hover .go{background:#fff;color:#111;transform:rotate(45deg)}
+.card .deco{position:absolute;right:-4%;bottom:-14%;font-family:Anton,sans-serif;font-size:clamp(9rem,26vw,20rem);
+  line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.16);pointer-events:none;text-transform:uppercase}
+.c1{background:linear-gradient(140deg,#1a1a1a,#000 60%),#000}
+.c2{background:linear-gradient(140deg,#5c0300,var(--red2) 55%,#2b0100)}
+.c3{background:linear-gradient(140deg,#20242e,#0a0c12 65%)}
+.c4{background:linear-gradient(140deg,#123524,#05130c 65%)}
+.c5{background:linear-gradient(140deg,#3a2a10,#171006 65%)}
+.c6{background:linear-gradient(140deg,#2c1538,#12071c 65%)}
+
+/* ---------- logos cromadas ---------- */
+.logos{background:radial-gradient(55% 40% at 50% 0%,rgba(225,6,0,.14),transparent 70%),var(--bg)}
+.logo-grid{display:grid;gap:1.4rem}
+@media(min-width:820px){.logo-grid{grid-template-columns:1fr 1fr}}
+.logo-card{background:#000;border:1px solid var(--line);border-radius:1.6rem;overflow:clip;text-align:left;padding:0;width:100%;transition:border-color .3s}
+.logo-card:hover{border-color:rgba(244,241,236,.45)}
+.logo-card .ph{overflow:clip}
+.logo-card img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.logo-card:hover img{transform:scale(1.06) rotate(-1deg)}
+.logo-card .cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.3rem 1.5rem}
+.logo-card .cap b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.3rem;letter-spacing:.03em}
+.logo-card .cap span{color:var(--mut);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;text-align:right}
+.logos .note{color:var(--mut);margin-top:1.6rem;line-height:1.7;max-width:60ch}
+.logos .note b{color:var(--ink)}
+
+/* ---------- serviços ---------- */
+.serv{background:var(--bg2)}
+.acc{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:flex;align-items:center;gap:1.2rem;padding:1.5rem .2rem;text-align:left;min-height:64px}
+.acc-btn .n{font-family:Anton,sans-serif;color:var(--red);font-size:1.1rem}
+.acc-btn .t{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(1.5rem,4.5vw,2.6rem);flex:1;line-height:1;transition:transform .3s,color .3s}
+.acc-btn:hover .t{transform:translateX(10px);color:#fff}
+.acc-btn .plus{width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:1.3rem;transition:.35s}
+.acc-item.open .plus{transform:rotate(45deg);background:var(--red);border-color:var(--red)}
+.acc-body{max-height:0;overflow:clip;transition:max-height .5s cubic-bezier(.2,.7,.2,1)}
+.acc-body .in{padding:0 .2rem 1.8rem calc(1.1rem + 2.4rem);color:var(--mut);line-height:1.8;max-width:64ch}
+.acc-body .in b{color:var(--ink)}
+
+/* ---------- processo ---------- */
+.proc .steps{position:relative;display:grid;gap:0;max-width:820px}
+.proc .rail{position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.proc .rail i{display:block;width:100%;height:100%;background:var(--red);transform-origin:top;transform:scaleY(0)}
+.step{display:grid;grid-template-columns:56px 1fr;gap:1.4rem;padding:1.6rem 0;position:relative}
+.step .dot{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);
+  display:grid;place-items:center;font-family:Anton,sans-serif;color:var(--red);font-size:1.05rem;z-index:1}
+.step h3{font-family:Anton,sans-serif;text-transform:uppercase;font-size:1.5rem;margin-bottom:.45rem}
+.step p{color:var(--mut);line-height:1.75;max-width:52ch}
+
+/* ---------- contato ---------- */
+.contato{overflow:clip;text-align:center;padding-bottom:3rem;
+  background:radial-gradient(60% 55% at 50% 100%,rgba(225,6,0,.24),transparent 70%),var(--bg)}
+.contato .hello{font-size:2rem}
+.contato h2{font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(3.4rem,13vw,11rem);line-height:.92;margin:.4rem 0 1.2rem}
+.contato h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2.5px var(--red)}
+.contato p{color:var(--mut);line-height:1.8;max-width:46ch;margin:0 auto 2.2rem}
+.big-mail{display:inline-block;font-weight:700;font-size:clamp(1rem,3.4vw,1.4rem);border-bottom:2px solid var(--red);padding:.6rem .2rem;transition:.3s}
+.big-mail:hover{color:var(--red)}
+footer{border-top:1px solid var(--line);padding:1.6rem 0 2.2rem;color:var(--mut);font-size:.8rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{color:var(--ink)}
+
+/* ---------- catálogo completo ---------- */
+.catalogo{background:var(--paper);color:var(--paper-ink);border-radius:0 0 2rem 2rem;padding-top:1rem}
+.catalogo .idx{color:#8a857a}
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.filters button{border:1.5px solid currentColor;border-radius:999px;padding:.55rem 1.1rem;font-weight:700;
+  font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;transition:.25s;min-height:44px}
+.filters button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.filters button:hover{transform:translateY(-2px)}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(min-width:820px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1100px){.cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{min-width:0;position:relative;border-radius:1.2rem;overflow:clip;background:#111;color:#fff;text-align:left;
+  aspect-ratio:4/3.4;display:block;width:100%;padding:0}
+.tile img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img.ph{transform:scale(1.07)}
+.tile .shade{position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88))}
+.tile .lbl{position:absolute;left:1rem;right:1rem;bottom:.9rem;z-index:2}
+.tile .lbl small{display:block;color:#ffb3ae;font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.25rem}
+.tile .lbl b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.15rem;line-height:1.05;display:block}
+.tile .lbl span{color:rgba(255,255,255,.75);font-size:.78rem;line-height:1.45;display:block;margin-top:.3rem}
+.tile.app{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;
+  background:linear-gradient(150deg,#1c1c1c,#050505);padding:1.2rem;text-align:center}
+.tile.app img.ic{width:76px;height:76px;border-radius:20px;object-fit:cover;box-shadow:0 14px 34px rgba(0,0,0,.6)}
+.tile.app .mono{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:#000;
+  border:1.5px solid rgba(255,255,255,.35);font-family:Anton,sans-serif;font-size:1.5rem;color:#fff}
+.tile.app b{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.05rem;line-height:1.1}
+.tile.app small{color:var(--mut);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.tile.app .seal{text-align:center;color:#ffb3ae;border:1px solid rgba(255,90,80,.5);border-radius:999px;padding:.28rem .7rem;
+  font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.hide{display:none!important}
+.cat-note{color:#5c574d;line-height:1.7;margin-top:1.6rem;max-width:62ch}
+
+/* ---------- logos dos apps ---------- */
+.logo-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.2rem}
+@media(min-width:820px){.logo-cells{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.logo-cell{background:#0d0d0d;border:1px solid var(--line);border-radius:1.2rem;aspect-ratio:1;
+  display:grid;place-items:center;overflow:clip;transition:.3s}
+.logo-cell:hover{border-color:rgba(244,241,236,.45);transform:translateY(-4px) rotate(-1.5deg)}
+.logo-cell img{width:72%;height:72%;object-fit:cover;border-radius:22%}
+.logo-cell .mono{font-family:Anton,sans-serif;font-size:1.8rem;color:var(--ink)}
+.logos .cells-cap{color:var(--mut);font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;font-weight:700;margin-top:2.4rem}
+
+/* ---------- arte & 404 ---------- */
+.arte{background:radial-gradient(55% 35% at 50% 0%,rgba(225,6,0,.16),transparent 70%),var(--bg)}
+.err-grid{display:grid;gap:1.4rem;margin-bottom:1.4rem}
+@media(min-width:820px){.err-grid{grid-template-columns:1fr 1fr}}
+.err-card{position:relative;border-radius:1.6rem;overflow:clip;border:1px solid var(--line);padding:0;
+  text-align:left;width:100%;background:#000;display:block}
+.err-card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.err-card:hover img{transform:scale(1.05)}
+.err-card .big404{position:absolute;left:1.2rem;bottom:.6rem;font-family:Anton,sans-serif;font-size:clamp(3.4rem,9vw,5.6rem);
+  line-height:1;color:transparent;-webkit-text-stroke:2px #fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.err-card .tag404{position:absolute;top:1rem;left:1rem;background:var(--red);color:#fff;border-radius:999px;
+  padding:.45rem .9rem;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.art-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+@media(min-width:820px){.art-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.art-grid .tile{aspect-ratio:3/3.6}
+.flyer{display:grid;gap:1.6rem;margin-top:2.2rem;align-items:center;background:#0d0d0d;border:1px solid var(--line);
+  border-radius:1.6rem;padding:clamp(1.4rem,4vw,2.4rem)}
+@media(min-width:820px){.flyer{grid-template-columns:280px 1fr}}
+.flyer img{border-radius:1rem;width:100%}
+.flyer h3{font-family:Anton,sans-serif;text-transform:uppercase;font-weight:400;font-size:1.9rem;margin-bottom:.6rem}
+.flyer p{color:var(--mut);line-height:1.75;max-width:52ch;margin-bottom:1.3rem}
+
+/* ---------- lojinha ---------- */
+.loja{background:var(--paper);color:var(--paper-ink);border-radius:2rem}
+.loja .idx{color:#8a857a}
+.store{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:640px){.store{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1020px){.store{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.store-card{background:#fff;border:1.5px solid #e3ded2;border-radius:1.5rem;padding:1.5rem;
+  display:flex;flex-direction:column;gap:.55rem;transition:.3s}
+.store-card:hover{transform:translateY(-5px);border-color:#111;box-shadow:0 24px 50px rgba(0,0,0,.14)}
+.store-card img.ic,.store-card .mono{width:72px;height:72px;border-radius:19px;object-fit:cover}
+.store-card .mono{display:grid;place-items:center;background:#0a0a0a;color:#fff;font-family:Anton,sans-serif;font-size:1.4rem}
+.store-card h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:1.35rem;line-height:1.05}
+.store-card .cat{color:#8a857a;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.store-card p{color:#4c473d;line-height:1.65;font-size:.94rem;flex:1}
+.store-card .seal{align-self:flex-start;color:var(--red);border:1.5px solid rgba(225,6,0,.45);border-radius:999px;
+  padding:.3rem .75rem;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.dl-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:#111;color:#fff;
+  border-radius:999px;padding:.85rem 1.4rem;font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;
+  transition:.3s;min-height:48px;margin-top:.5rem}
+.dl-btn:hover{background:var(--red);transform:translateY(-2px)}
+.soon{display:inline-flex;align-items:center;justify-content:center;border:1.5px dashed #b7b0a0;color:#8a857a;
+  border-radius:999px;padding:.85rem 1.4rem;font-weight:700;font-size:.85rem;letter-spacing:.05em;text-transform:uppercase;
+  min-height:48px;margin-top:.5rem}
+.loja .protect{color:#5c574d;line-height:1.7;margin-top:2rem;max-width:66ch}
+.loja .protect b{color:#111}
+
+/* ---------- formação ---------- */
+.formacao{background:var(--bg2)}
+.form-blocks{display:grid;gap:0;border-top:1px solid var(--line)}
+.form-block{display:grid;gap:.6rem;padding:2rem .2rem;border-bottom:1px solid var(--line)}
+@media(min-width:900px){.form-block{grid-template-columns:300px 1fr;gap:2.5rem}}
+.form-block .when{color:var(--red);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.8}
+.form-block h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.05}
+.form-block .grade{display:inline-block;vertical-align:middle;background:var(--red);color:#fff;border-radius:999px;
+  padding:.35rem .85rem;font-family:Archivo,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.14em;margin-left:.6rem}
+.form-block ul{list-style:none;margin-top:.8rem;display:grid;gap:.45rem}
+.form-block li{color:var(--mut);line-height:1.6;padding-left:1.4rem;position:relative}
+.form-block li::before{content:"✦";position:absolute;left:0;color:var(--red);font-size:.8rem}
+.form-block p.desc{color:var(--mut);line-height:1.75;margin-top:.8rem;max-width:60ch}
+
+/* ---------- lightbox ---------- */
+#lightbox{position:fixed;inset:0;z-index:180;background:rgba(0,0,0,.94);display:none;place-items:center;padding:1.2rem}
+#lightbox.open{display:grid}
+#lightbox img{max-width:min(88vw,640px);max-height:78svh;border-radius:1.2rem}
+#lightbox .cap{color:var(--ink);text-align:center;margin-top:1.1rem;font-weight:600}
+#lightbox .cap span{display:block;color:var(--mut);font-weight:400;font-size:.85rem;margin-top:.3rem}
+#lb-close{position:absolute;top:1rem;right:1rem;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:1.3rem;background:rgba(255,255,255,.06)}
+
+@media(max-width:899px){
+  .hero{padding-top:5.6rem}
+  .hero .ghost{top:4.6rem;font-size:16.5vw;opacity:.85}
+  .hero-grid{gap:2.6rem}
+  .stats{grid-template-columns:repeat(3,1fr);gap:.9rem;width:100%}
+  .stat{min-width:0;padding-bottom:.7rem}
+  .stat b{font-size:1.65rem}
+  .stat>span{font-size:.58rem;letter-spacing:.14em}
+  .ouro .badge{width:76px;height:76px;right:-4%}
+  .avail{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div>
+    <div class="num"><span id="load-num">0</span><em>%</em></div>
+    <div class="bar"><i id="load-bar"></i></div>
+    <p>NakSource</p>
+  </div>
+</div>
+
+<div id="progress"></div>
+<div id="cursor"></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" data-hover>NAK<b>SOURCE</b></a>
+    <nav>
+      <a href="#sobre" data-hover>Sobre</a>
+      <a href="#projetos" data-hover>Projetos</a>
+      <a href="#catalogo" data-hover>Catálogo</a>
+      <a href="#arte" data-hover>Arte</a>
+      <a href="#loja" data-hover>Lojinha</a>
+      <a href="#formacao" data-hover>Formação</a>
+      <a href="#contato" data-hover>Contato</a>
+    </nav>
+    <span class="avail"><i></i>Disponível p/ freelance</span>
+  </div>
+</header>
+
+<nav id="dots" aria-label="Seções">
+  <button data-to="inicio" aria-label="Início"><i></i></button>
+  <button data-to="sobre" aria-label="Sobre"><i></i></button>
+  <button data-to="projetos" aria-label="Projetos"><i></i></button>
+  <button data-to="catalogo" aria-label="Catálogo completo"><i></i></button>
+  <button data-to="arte" aria-label="Arte e 404"><i></i></button>
+  <button data-to="loja" aria-label="Lojinha de apps"><i></i></button>
+  <button data-to="formacao" aria-label="Formação"><i></i></button>
+  <button data-to="servicos" aria-label="Serviços"><i></i></button>
+  <button data-to="contato" aria-label="Contato"><i></i></button>
+</nav>
+
+<main>
+<!-- ============ HERO / FLYER ============ -->
+<section class="hero" id="inicio" data-dot>
+  <div class="ghost" id="ghost">Portfólio</div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left">
+        <p class="hello">Olá, eu sou</p>
+        <h1><span class="split">Victor</span><span class="out split">Ryan</span></h1>
+        <p class="role">Criador digital<br>&amp; desenvolvedor</p>
+        <p class="bio">Eu crio sites, apps e jogos completos — do visual ao código — e ainda escrevo o universo Nexora. Ideia boa, pra mim, é ideia funcionando na tela.</p>
+        <div class="cta-row">
+          <a class="btn solid magnetic" href="#projetos" data-hover>Ver projetos ↓</a>
+          <a class="btn magnetic" href="#contato" data-hover>Bora criar</a>
+        </div>
+      </div>
+
+      <div class="ouro" id="ouro">
+        <img class="mare" src="asset:a001.b64:image/jpeg" alt="Maré, mascote do universo Nexora: figura feita de água azul sentada sobre pedras no mar">
+        <img class="badge" src="asset:a002.b64:image/jpeg" alt="Ouroboros prateada, ferreira das armas primordiais de Nexora">
+        <span class="mare-cap"><b>Maré</b> · mascote Nexora</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b><span class="count" data-to="12">0</span>+</b><span>Apps na mini-loja<br>prontos p/ baixar</span></div>
+        <div class="stat"><b><span class="count" data-to="204">0</span></b><span>Páginas do livro<br>Deluxe and Water</span></div>
+        <div class="stat"><b><span class="count" data-to="10">0</span></b><span>Idiomas nos apps<br>sem anúncio</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Role pra ver</span><span class="line"></span><span>↓</span></div>
+  </div>
+</section>
+
+<div class="mq-wrap"><div class="marquee" aria-hidden="true"><div class="track" id="mq-track"></div></div></div>
+
+<!-- ============ SOBRE ============ -->
+<section class="sobre" id="sobre" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">01 — Sobre</p><h2>Quem <em>cria</em></h2></div>
+      <p>Toledo-PR. Construo produto de verdade: uso todo dia o que eu mesmo faço.</p>
+    </div>
+    <div class="sobre-grid">
+      <div>
+        <p class="big" id="big-text">Sou o Victor, o Nak. Crio apps sem anúncio, jogos com os amigos, sites pra cliente e um livro inteiro — tudo com a mesma regra: bonito, rápido e funcionando de verdade.</p>
+        <p class="mini">Meu player de música roda umas 13 horas por dia no meu celular. Meu livro, <b>Deluxe and Water</b>, abre a Série Nexora com lançamento marcado. E cada projeto novo nasce do mesmo lugar: uma ideia que eu queria usar e não existia do meu jeito.</p>
+      </div>
+      <div>
+        <p class="idx" style="margin-bottom:1rem">Ferramentas &amp; frentes</p>
+        <div class="chips">
+          <span>Sites</span><span>Apps Android</span><span>Jogos</span><span>UI / Visual</span>
+          <span>GSAP &amp; animação</span><span>HTML / CSS / JS</span><span>APKs</span>
+          <span>Logos &amp; identidade</span><span>Escrita &amp; lore</span><span>10 idiomas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETOS ============ -->
+<section class="projetos" id="projetos" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">02 — Projetos selecionados</p><h2>O que já <em>existe</em></h2></div>
+      <p>Role: cada projeto entra por cima do anterior, igual baralho na mesa.</p>
+    </div>
+    <div class="stack" id="stack">
+
+      <article class="card c1">
+        <div class="deco">Song</div>
+        <div class="top"><span class="num">01</span><span class="tag">App · Música</span></div>
+        <div>
+          <h3>SongNak</h3>
+          <p>Player de música completo, sem anúncio: importa suas músicas sozinho, letras sincronizadas, playlists, modo carro, widget e até conexão com a TV. É o app que eu uso o dia inteiro — e o mais refinado de todos.</p>
+          <div class="meta"><span>Android</span><span>Letras sincronizadas</span><span>Offline</span><span>Tema personalizável</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="card c2">
+        <div class="deco">Kit</div>
+        <div class="top"><span class="num">02</span><span class="tag">Plataforma · Criadores</span></div>
+        <div>
+          <h3>Kit do Criador</h3>
+          <p>A maior construção da NakSource: biblioteca de modelos 3D animados, efeitos e shaders em qualidade premium pra quem cria conteúdo. Login, planos e uma interface que parece produto de empresa grande.</p>
+          <div class="meta"><span>Web</span><span>3D &amp; shaders</span><span>Login</span><span>10 idiomas</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="card c3">
+        <div class="deco">Nexora</div>
+        <div class="top"><span class="num">03</span><span class="tag">Livro · Universo</span></div>
+        <div>
+          <h3>Deluxe and Water</h3>
+          <p>Livro 1 da Série Nexora: 204 páginas, 19 capítulos e um site próprio com leitor, bestiário e contagem regressiva pro lançamento — 1º de janeiro de 2027, às 19h. A Maré, mascote no topo desta página, nasceu desse universo — e a ouroboros ao lado dela é a ferreira das armas primordiais.</p>
+          <div class="meta"><span>204 páginas</span><span>19 capítulos</span><span>Site + leitor</span><span>Lançamento 2027</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="card c4">
+        <div class="deco">Jogo</div>
+        <div class="top"><span class="num">04</span><span class="tag">Jogo · Cartas</span></div>
+        <div>
+          <h3>Cuzinho e Cuzão</h3>
+          <p>Jogo de cartas criado com os amigos: 9 cartas, de 4 a 8 jogadores, poderes, cartas douradas e o K que vence na hora. Tem modo solo contra bots, online cada um no seu celular e uma mesa 3D em construção.</p>
+          <div class="meta"><span>Online</span><span>Bots</span><span>3D em construção</span><span>Com os amigos</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="card c5">
+        <div class="deco">PDF</div>
+        <div class="top"><span class="num">05</span><span class="tag">App · Leitura</span></div>
+        <div>
+          <h3>Leitor PDF</h3>
+          <p>Leitor de PDF limpo e rápido, com menus em camadas, temas e 10 idiomas. Feito pra abrir, ler e pronto — sem anúncio atrapalhando a página.</p>
+          <div class="meta"><span>Android</span><span>Temas</span><span>10 idiomas</span><span>Sem anúncio</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+      <article class="card c6">
+        <div class="deco">Apps</div>
+        <div class="top"><span class="num">06</span><span class="tag">Coleção · Utilidades</span></div>
+        <div>
+          <h3>Apps sem anúncio</h3>
+          <p>Uma família inteira de apps do dia a dia: lista de compras, gastos, diário de filmes, cronômetro, academia, cofre de senhas e mais — todos na mini-loja do portfólio, prontos pra baixar e usar.</p>
+          <div class="meta"><span>12 APKs</span><span>Mini-loja</span><span>Sem anúncio</span><span>Uso real</span></div>
+          <span class="go" aria-hidden="true">↗</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATÁLOGO COMPLETO ============ -->
+<section class="catalogo" id="catalogo" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">03 — Catálogo completo</p><h2>Literalmente <em>todos</em></h2></div>
+      <p>Sem exceção: sites no ar, conceitos, jogos, apps e os projetos novos em desenvolvimento. Filtra aí.</p>
+    </div>
+    <div class="filters" data-filter-for="#cat-grid" role="group" aria-label="Filtrar projetos">
+      <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="sites" aria-pressed="false">Sites no ar</button>
+      <button type="button" data-filter="conceitos" aria-pressed="false">Conceitos</button>
+      <button type="button" data-filter="jogos" aria-pressed="false">Jogos</button>
+      <button type="button" data-filter="apps" aria-pressed="false">Apps</button>
+      <button type="button" data-filter="novos" aria-pressed="false">Novos</button>
+    </div>
+    <div class="cat-grid" id="cat-grid">
+
+      <a class="tile" data-cat="sites" href="https://viryanxy-source.github.io/fisiclub/" target="_blank" rel="noopener" data-hover>
+        <img class="ph" src="asset:a003.b64:image/jpeg" alt="Prévia do site de academia" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Site no ar ↗</small><b>Site para academia</b><span>Modalidades, horários e WhatsApp</span></span></a>
+      <a class="tile" data-cat="sites" href="https://viryanxy-source.github.io/nexora/index/" target="_blank" rel="noopener" data-hover>
+        <img class="ph" src="asset:a004.b64:image/jpeg" alt="Tela inicial do site Nexora" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Site no ar ↗</small><b>Nexora</b><span>Universo digital do livro, com leitor e bestiário</span></span></a>
+      <a class="tile" data-cat="sites" href="https://viryanxy-source.github.io/snake/#" target="_blank" rel="noopener" data-hover>
+        <img class="ph" src="asset:a005.b64:image/jpeg" alt="Prévia da loja de suplementos" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Site no ar ↗</small><b>Loja de suplementos</b><span>Vitrine, atendimento e WhatsApp</span></span></a>
+      <a class="tile" data-cat="sites" href="https://viryanxy-source.github.io/corpo-culto-/index.html" target="_blank" rel="noopener" data-hover>
+        <img class="ph" src="asset:a006.b64:image/jpeg" alt="Prévia da segunda loja de suplementos" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Site no ar ↗</small><b>Suplementos — 2ª versão</b><span>Outra identidade, mesma estrutura de venda</span></span></a>
+      <a class="tile" data-cat="sites" href="https://viryanxy-source.github.io/nexora/index/" target="_blank" rel="noopener" data-hover>
+        <img class="ph" src="asset:a007.b64:image/jpeg" alt="Arte azul do universo Nexora, do livro Deluxe and Water" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Livro autoral ↗</small><b>Deluxe and Water</b><span>204 páginas · lançamento 01/01/2027, 19h</span></span></a>
+
+      <button class="tile" type="button" data-cat="conceitos" data-hover data-full="asset:a008.b64:image/jpeg" data-cap="Barbearia Navalha Prime" data-sub="Conceito com logo, fachada e agendamento pelo WhatsApp">
+        <img class="ph" src="asset:a008.b64:image/jpeg" alt="Fachada da barbearia conceito Navalha Prime" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Conceito</small><b>Barbearia Navalha Prime</b><span>Agendamento pelo WhatsApp</span></span></button>
+      <button class="tile" type="button" data-cat="conceitos" data-hover data-full="asset:a009.b64:image/jpeg" data-cap="Salão Essência Prime" data-sub="Conceito para salão de beleza, agendamento pelo WhatsApp">
+        <img class="ph" src="asset:a009.b64:image/jpeg" alt="Interior de salão de beleza do conceito Essência Prime" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Conceito</small><b>Salão Essência Prime</b><span>Beleza com agendamento direto</span></span></button>
+      <button class="tile" type="button" data-cat="conceitos" data-hover data-full="asset:a010.b64:image/jpeg" data-cap="Lume Estética" data-sub="Conceito para clínica de estética, serviços filtráveis e agendamento direto">
+        <img class="ph" src="asset:a010.b64:image/jpeg" alt="Ambiente de clínica de estética do conceito Lume" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Conceito</small><b>Lume Estética</b><span>Clínica com serviços filtráveis</span></span></button>
+      <button class="tile" type="button" data-cat="conceitos" data-hover data-full="asset:a011.b64:image/jpeg" data-cap="Forno Alto Pizzaria" data-sub="Conceito de delivery sem taxa de aplicativo, pedido pelo WhatsApp">
+        <img class="ph" src="asset:a011.b64:image/jpeg" alt="Pizza do conceito Forno Alto Pizzaria" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Conceito</small><b>Forno Alto Pizzaria</b><span>Delivery sem taxa de app</span></span></button>
+      <button class="tile" type="button" data-cat="conceitos" data-hover data-full="asset:a012.b64:image/jpeg" data-cap="Patas &amp; Banho" data-sub="Conceito para pet shop e banho e tosa, preço por porte">
+        <img class="ph" src="asset:a012.b64:image/jpeg" alt="Cachorro em banho no conceito Patas e Banho" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Conceito</small><b>Patas &amp; Banho</b><span>Pet shop, preço por porte</span></span></button>
+
+      <a class="tile" data-cat="jogos" href="https://cuzinho-e-cuzao-online.onrender.com" target="_blank" rel="noopener" data-hover>
+        <img class="ph" src="asset:a013.b64:image/jpeg" alt="Tela inicial do jogo Cuzinho e Cuzão" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Jogo · jogar ↗</small><b>Cuzinho e Cuzão</b><span>Cartas multiplayer, 4 a 8 jogadores</span></span></a>
+      <button class="tile" type="button" data-cat="jogos" data-hover data-full="asset:a014.b64:image/jpeg" data-cap="Truco Paulista e Mineiro" data-sub="Bots, salas por código e duas identidades — demonstração sob pedido">
+        <img class="ph" src="asset:a014.b64:image/jpeg" alt="Tela inicial do Truco Paulista e Mineiro" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Jogo</small><b>Truco</b><span>Paulista e Mineiro, bots e salas</span></span></button>
+      <button class="tile" type="button" data-cat="jogos" data-hover data-full="asset:a015.b64:image/jpeg" data-cap="Pife Clássico" data-sub="Solo contra bots ou multiplayer de 2 a 6 jogadores por código">
+        <img class="ph" src="asset:a015.b64:image/jpeg" alt="Leque de cartas do Pife Clássico sobre mesa verde" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Jogo</small><b>Pife</b><span>Clássico, solo ou multiplayer</span></span></button>
+      <button class="tile" type="button" data-cat="jogos" data-hover data-full="asset:a016.b64:image/webp" data-cap="Jogo da Memória" data-sub="Tarô escuro e dourado, 31 símbolos e 100 níveis">
+        <img class="ph" src="asset:a016.b64:image/webp" alt="Tabuleiro do Jogo da Memória" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Jogo</small><b>Memória</b><span>Tarô dourado, 100 níveis</span></span></button>
+      <button class="tile" type="button" data-cat="jogos" data-hover data-full="asset:a017.b64:image/jpeg" data-cap="ZERA!" data-sub="Cartas coloridas contra bots, 10 idiomas e temas; online em breve">
+        <img class="ph" src="asset:a017.b64:image/jpeg" alt="Logo e cartas coloridas do ZERA!" loading="lazy"><span class="shade"></span>
+        <span class="lbl"><small>Jogo</small><b>ZERA!</b><span>Cartas coloridas, 10 idiomas</span></span></button>
+
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="asset:a018.b64:image/jpeg" alt="Logo do SongNak" loading="lazy"><b>SongNak</b><small>Player de música</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="asset:a019.b64:image/jpeg" alt="Logo do CheckFilms" loading="lazy"><b>CheckFilms</b><small>Diário de séries e filmes</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><span class="mono">TR</span><b>TimeRun</b><small>Cronômetro de rounds</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="asset:a020.b64:image/png" alt="Logo do MyList" loading="lazy"><b>MyList</b><small>Lista de compras</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><span class="mono">WX</span><b>WalletX</b><small>Gastos mensais</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><span class="mono">SR</span><b>Sem Rateio</b><small>Divisor de contas</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="asset:a021.b64:image/jpeg" alt="Logo do My Keys" loading="lazy"><b>My Keys</b><small>Cofre de senhas</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="asset:a022.b64:image/jpeg" alt="Logo do NakApi" loading="lazy"><b>NakApi</b><small>Kit do Criador</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><span class="mono">HN</span><b>Hub Nexora</b><small>Central do universo</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><span class="mono">Cé</span><b>Células</b><small>Células e discipulado</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="asset:a023.b64:image/jpeg" alt="Logo do Leitor e Conversor PDF" loading="lazy"><b>Leitor PDF</b><small>Leitor e conversor</small></a>
+      <a class="tile app" data-cat="apps" href="#loja" data-hover><img class="ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMjI4IiBoZWlnaHQ9IjIyOCIgcng9IjY2IiBmaWxsPSIjMTMxMzEzIiBzdHJva2U9IiMyYzJjMmMiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5bGluZSBwb2ludHM9IjYxLDc0IDEyMCwxNDIgMTc5LDc0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9Ijg2IiB5PSI4NCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjcyIiByeD0iNy41IiBmaWxsPSIjOWE5YTlhIi8+PHJlY3QgeD0iMTM5IiB5PSI4NCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjcyIiByeD0iNy41IiBmaWxsPSIjOWE5YTlhIi8+PHJlY3QgeD0iNDgiIHk9IjYwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTIwIiByeD0iMTMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxNjYiIHk9IjYwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTIwIiByeD0iMTMiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4K" alt="Logo do MyGym" loading="lazy"><b>MyGym</b><small>Academia</small><span class="seal">Em publicação</span></a>
+
+      <div class="tile app" data-cat="novos"><img class="ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgcng9IjEzIiBmaWxsPSIjMDUwNTA1IiBzdHJva2U9IiMyNjI2MjYiLz48cGF0aCBkPSJNMzMgMTQgQTEzLjUgMTMuNSAwIDEgMCAzMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTI4LjQgMTQuNyAzMS4xIDguOSIvPjxwYXRoIGQ9Ik0yNCAxMy43VjcuMyIvPjxwYXRoIGQ9Ik0xMy43IDI0SDcuMyIvPjxwYXRoIGQ9Ik0yNCAzNC4zdjYuNCIvPjxwYXRoIGQ9Ik0yOC40IDMzLjMgMzEuMSAzOS4xIi8+PC9nPjxwYXRoIGQ9Ik0yMS41IDE4Ljh2MTAuNGw5LTUuMloiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzOC42IiBjeT0iOS40IiByPSIyLjkiIGZpbGw9IiNmZjNiMzAiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48L3N2Zz4K" alt="Logo do ClipBank" loading="lazy"><b>ClipBank</b><small>Vídeo e edição</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><img class="ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTgiIGhlaWdodD0iOTgiIHJ4PSIyOSIgZmlsbD0iIzA1MDUwNSIgc3Ryb2tlPSIjMmMyYzMzIi8+PHJlY3QgeD0iMTUiIHk9IjE0IiB3aWR0aD0iNTQiIGhlaWdodD0iNjYiIHJ4PSI5IiBmaWxsPSIjM2YzZjQ3IiB0cmFuc2Zvcm09InJvdGF0ZSgtOSA0MiA0NykiLz48cmVjdCB4PSIzMiIgeT0iMjIiIHdpZHRoPSI1NCIgaGVpZ2h0PSI2NiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiLz48dGV4dCB4PSI1OSIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA1MDUwNSI+UzwvdGV4dD48L3N2Zz4K" alt="Logo do StudyCards" loading="lazy"><b>StudyCards</b><small>Flashcards de estudo</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><img class="ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNTA1MDUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVmNWY3IiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMzIgNiBBMjYgMjYgMCAwIDEgNTQuNSAxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTMxZTQyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1ZjVmNyIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48ZyBzdHJva2U9IiNmNWY1ZjciIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxsaW5lIHgxPSIzMiIgeTE9IjE4LjUiIHgyPSIzMiIgeTI9IjExIi8+PGxpbmUgeDE9IjMyIiB5MT0iNDUuNSIgeDI9IjMyIiB5Mj0iNTMiLz48bGluZSB4MT0iMTguNSIgeTE9IjMyIiB4Mj0iMTEiIHkyPSIzMiIvPjxsaW5lIHgxPSI0NS41IiB5MT0iMzIiIHgyPSI1MyIgeTI9IjMyIi8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQuNSIgZmlsbD0iI2Y1ZjVmNyIvPjwvc3ZnPgo=" alt="Logo do BeatVault" loading="lazy"><b>BeatVault</b><small>Produção musical</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><img class="ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHJ4PSIyNyIgZmlsbD0iIzBhMGEwYiIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGcgZmlsbD0iIzM0ZDM5OSI+PGVsbGlwc2UgY3g9IjI3IiBjeT0iNDAiIHJ4PSI3IiByeT0iMTAuNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTIwIDI3IDQwKSIvPjxlbGxpcHNlIGN4PSI0MiIgY3k9IjI5IiByeD0iNy41IiByeT0iMTEuNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTYgNDIgMjkpIi8+PGVsbGlwc2UgY3g9IjU4IiBjeT0iMjkiIHJ4PSI3LjUiIHJ5PSIxMS41IiB0cmFuc2Zvcm09InJvdGF0ZSg2IDU4IDI5KSIvPjxlbGxpcHNlIGN4PSI3MyIgY3k9IjQwIiByeD0iNyIgcnk9IjEwLjUiIHRyYW5zZm9ybT0icm90YXRlKDIwIDczIDQwKSIvPjxwYXRoIGQ9Ik01MCA3N0MzNy41IDY2LjggMjkuNSA1OC42IDI5LjUgNTAuMiAyOS41IDQzLjQgMzQuNiAzOSA0MC40IDM5YzQuNCAwIDcuOSAyLjQgOS42IDUuNkM1MS43IDQxLjQgNTUuMiAzOSA1OS42IDM5YzUuOCAwIDEwLjkgNC40IDEwLjkgMTEuMiAwIDguNC04IDE2LjYtMjAuNSAyNi44WiIvPjwvZz48L3N2Zz4K" alt="Logo do PetCare" loading="lazy"><b>PetCare</b><small>Cuidado do pet</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><span class="mono">CL</span><b>CarLog</b><small>Combustível e manutenção</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><span class="mono">CC</span><b>CubeCoach</b><small>Treino de cubo mágico</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><span class="mono">OB</span><b>OutfitBox</b><small>Looks e combinações</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><span class="mono">RB</span><b>RecipeBox</b><small>Receitas, modo cozinha</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><span class="mono">UX</span><b>UnitX</b><small>Conversor universal</small><span class="seal">Em desenvolvimento</span></div>
+      <div class="tile app" data-cat="novos"><span class="mono">EA</span><b>Explorador de Arquivos</b><small>Pastas, busca e downloads</small><span class="seal">Em desenvolvimento</span></div>
+
+    </div>
+    <p class="cat-note">Os conceitos usam marcas fictícias — não são clientes reais. Cada um pode virar o site da sua empresa, com a sua identidade, serviços e preços. Truco, Pife e Memória: demonstração sob pedido.</p>
+  </div>
+</section>
+
+<!-- ============ LOGOS ============ -->
+<section class="logos" id="logos" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">04 — Logos</p><h2>Cromo <em>guardado</em></h2></div>
+      <p>Duas logos que eu criei e nunca usei. Ficam aqui, no portfólio — toca pra ampliar.</p>
+    </div>
+    <div class="logo-grid">
+      <button class="logo-card reveal" data-hover data-full="asset:a024.b64:image/jpeg" data-cap="Fone cromado" data-sub="Logo autoral — criada e nunca usada">
+        <span class="ph"><img src="asset:a024.b64:image/jpeg" alt="Logo de fone de ouvido cromado em fundo preto"></span>
+        <span class="cap"><b>Fone cromado</b><span>Logo · 01<br>Ampliar +</span></span>
+      </button>
+      <button class="logo-card reveal" data-hover data-full="asset:a025.b64:image/jpeg" data-cap="Onda cromada" data-sub="Logo autoral — criada e nunca usada">
+        <span class="ph"><img src="asset:a025.b64:image/jpeg" alt="Logo de onda sonora cromada dentro de um círculo, em fundo preto"></span>
+        <span class="cap"><b>Onda cromada</b><span>Logo · 02<br>Ampliar +</span></span>
+      </button>
+    </div>
+    <p class="note">Identidade visual também é parte do trabalho: <b>logo primeiro, nome depois</b> — limpo, bonito e com movimento. Essas duas nasceram pro mundo da música e esperam o projeto certo.</p>
+    <p class="cells-cap">Logos dos apps NakSource — preto e cromado</p>
+    <div class="logo-cells">
+      <div class="logo-cell"><img src="asset:a018.b64:image/jpeg" alt="Logo do SongNak: disco preto e branco" loading="lazy"></div>
+      <div class="logo-cell"><img src="asset:a020.b64:image/png" alt="Logo do MyList: carrinho verde com check" loading="lazy"></div>
+      <div class="logo-cell"><img src="asset:a021.b64:image/jpeg" alt="Logo do My Keys" loading="lazy"></div>
+      <div class="logo-cell"><img src="asset:a022.b64:image/jpeg" alt="Logo do NakApi" loading="lazy"></div>
+      <div class="logo-cell"><img src="asset:a023.b64:image/jpeg" alt="Logo do Leitor e Conversor PDF" loading="lazy"></div>
+      <div class="logo-cell"><img src="asset:a019.b64:image/jpeg" alt="Logo do CheckFilms: claquete preta e dourada" loading="lazy"></div>
+      <div class="logo-cell"><span class="mono" role="img" aria-label="Logo do Sem Rateio">SR</span></div>
+      <div class="logo-cell"><span class="mono" role="img" aria-label="Logo do WalletX">WX</span></div>
+      <div class="logo-cell"><span class="mono" role="img" aria-label="Logo do TimeRun">TR</span></div>
+      <div class="logo-cell"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSIgcng9IjEzIiBmaWxsPSIjMDUwNTA1IiBzdHJva2U9IiMyNjI2MjYiLz48cGF0aCBkPSJNMzMgMTQgQTEzLjUgMTMuNSAwIDEgMCAzMyAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTI4LjQgMTQuNyAzMS4xIDguOSIvPjxwYXRoIGQ9Ik0yNCAxMy43VjcuMyIvPjxwYXRoIGQ9Ik0xMy43IDI0SDcuMyIvPjxwYXRoIGQ9Ik0yNCAzNC4zdjYuNCIvPjxwYXRoIGQ9Ik0yOC40IDMzLjMgMzEuMSAzOS4xIi8+PC9nPjxwYXRoIGQ9Ik0yMS41IDE4Ljh2MTAuNGw5LTUuMloiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48Y2lyY2xlIGN4PSIzOC42IiBjeT0iOS40IiByPSIyLjkiIGZpbGw9IiNmZjNiMzAiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48L3N2Zz4K" alt="Logo do ClipBank" loading="lazy"></div>
+      <div class="logo-cell"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTgiIGhlaWdodD0iOTgiIHJ4PSIyOSIgZmlsbD0iIzA1MDUwNSIgc3Ryb2tlPSIjMmMyYzMzIi8+PHJlY3QgeD0iMTUiIHk9IjE0IiB3aWR0aD0iNTQiIGhlaWdodD0iNjYiIHJ4PSI5IiBmaWxsPSIjM2YzZjQ3IiB0cmFuc2Zvcm09InJvdGF0ZSgtOSA0MiA0NykiLz48cmVjdCB4PSIzMiIgeT0iMjIiIHdpZHRoPSI1NCIgaGVpZ2h0PSI2NiIgcng9IjkiIGZpbGw9IiNmZmZmZmYiLz48dGV4dCB4PSI1OSIgeT0iNzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzA1MDUwNSI+UzwvdGV4dD48L3N2Zz4K" alt="Logo do StudyCards" loading="lazy"></div>
+      <div class="logo-cell"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNTA1MDUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVmNWY3IiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNMzIgNiBBMjYgMjYgMCAwIDEgNTQuNSAxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTMxZTQyIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjEzLjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1ZjVmNyIgc3Ryb2tlLXdpZHRoPSIzLjUiLz48ZyBzdHJva2U9IiNmNWY1ZjciIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxsaW5lIHgxPSIzMiIgeTE9IjE4LjUiIHgyPSIzMiIgeTI9IjExIi8+PGxpbmUgeDE9IjMyIiB5MT0iNDUuNSIgeDI9IjMyIiB5Mj0iNTMiLz48bGluZSB4MT0iMTguNSIgeTE9IjMyIiB4Mj0iMTEiIHkyPSIzMiIvPjxsaW5lIHgxPSI0NS41IiB5MT0iMzIiIHgyPSI1MyIgeTI9IjMyIi8+PC9nPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjQuNSIgZmlsbD0iI2Y1ZjVmNyIvPjwvc3ZnPgo=" alt="Logo do BeatVault" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARTE & 404 ============ -->
+<section class="arte" id="arte" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">05 — Arte &amp; design de erro</p><h2>Erro <em>404</em> bonito</h2></div>
+      <p>Personagens e design de arte do meu trabalho — o universo Nexora e as telas de erro. Toca pra ampliar.</p>
+    </div>
+    <div class="err-grid">
+      <button class="err-card" type="button" data-hover data-full="asset:a026.b64:image/jpeg" data-cap="Tela de erro 404 autoral" data-sub="Design de erro — arte de Victor Ryan, NakSource">
+        <img src="asset:a026.b64:image/jpeg" alt="Tela de erro 404 com personagem de coroa e rosa" loading="lazy">
+        <span class="tag404">Design de erro</span><span class="big404">404</span>
+      </button>
+      <button class="err-card" type="button" data-hover data-full="asset:a027.b64:image/jpeg" data-cap="Tela de erro 404 autoral" data-sub="Design de erro — arte de Victor Ryan, NakSource">
+        <img src="asset:a027.b64:image/jpeg" alt="Tela de erro 404 com personagem de chifres" loading="lazy">
+        <span class="tag404">Design de erro</span><span class="big404">404</span>
+      </button>
+    </div>
+    <div class="art-grid">
+      <button class="tile" type="button" data-hover data-full="asset:a028.b64:image/jpeg" data-cap="Yin-Yang" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a028.b64:image/jpeg" alt="Arte autoral Yin-Yang" loading="lazy"><span class="shade"></span><span class="lbl"><b>Yin-Yang</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a029.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a029.b64:image/jpeg" alt="Personagem autoral dourada" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a030.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a030.b64:image/jpeg" alt="Personagem autoral cósmica com cajado" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a031.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a031.b64:image/jpeg" alt="Personagem autoral de chama azul" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a032.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a032.b64:image/jpeg" alt="Personagem autoral sombria de coroa" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a033.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a033.b64:image/jpeg" alt="Personagem autoral de vestido azul" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a034.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a034.b64:image/jpeg" alt="Personagem autoral de chifres" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a035.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a035.b64:image/jpeg" alt="Personagem autoral de chifres e auréola" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a036.b64:image/jpeg" data-cap="Arte autoral" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a036.b64:image/jpeg" alt="Personagem autoral de natureza e fogo" loading="lazy"><span class="shade"></span><span class="lbl"><b>Arte autoral</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a037.b64:image/jpeg" data-cap="Ficha Yin-Yang" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a037.b64:image/jpeg" alt="Ficha de personagem Yin-Yang" loading="lazy"><span class="shade"></span><span class="lbl"><b>Ficha Yin-Yang</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a038.b64:image/jpeg" data-cap="Ficha Vazio" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a038.b64:image/jpeg" alt="Ficha de personagem Vazio" loading="lazy"><span class="shade"></span><span class="lbl"><b>Ficha Vazio</b></span></button>
+      <button class="tile" type="button" data-hover data-full="asset:a039.b64:image/jpeg" data-cap="Universo Nexora" data-sub="Arte de Victor Ryan, NakSource"><img class="ph" src="asset:a039.b64:image/jpeg" alt="Personagem autoral de capuz atravessando a cena" loading="lazy"><span class="shade"></span><span class="lbl"><b>Universo Nexora</b></span></button>
+    </div>
+    <div class="flyer">
+      <img src="asset:a040.b64:image/jpeg" alt="Flyer NakSource de Victor Ryan: portfólio, sites, apps sem anúncios e jogos" loading="lazy">
+      <div>
+        <h3>Flyer NakSource</h3>
+        <p>O cartão do meu trabalho, no estilo que eu desenhei: letra gigante, personagem e os projetos. Baixa e compartilha.</p>
+        <a class="btn solid magnetic" href="asset:a040.b64:image/jpeg" download="flyer-naksource.jpg" data-hover>⬇ Baixar flyer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOJINHA / DOWNLOADS ============ -->
+<section class="loja" id="loja" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">06 — Downloads</p><h2>Lojinha <em>NakSource</em></h2></div>
+      <p>Apps grátis, sem anúncios, direto no seu Android. Baixa o APK e instala.</p>
+    </div>
+    <div class="filters" data-filter-for="#store-grid" role="group" aria-label="Filtrar aplicativos da loja">
+      <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+      <button type="button" data-filter="dia" aria-pressed="false">Dia a dia</button>
+      <button type="button" data-filter="midia" aria-pressed="false">Mídia</button>
+      <button type="button" data-filter="trabalho" aria-pressed="false">Trabalho</button>
+      <button type="button" data-filter="jogo" aria-pressed="false">Jogo</button>
+    </div>
+    <div class="store" id="store-grid">
+      <article class="store-card" data-cat="midia">
+        <img class="ic" src="asset:a018.b64:image/jpeg" alt="Logo do SongNak: disco preto e branco" loading="lazy">
+        <h3>SongNak</h3><span class="cat">Música · v7.5 · 542 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Player de música offline: suas músicas no aparelho, sem depender de streaming.</p>
+        <a class="dl-btn" href="asset:a041.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="midia">
+        <img class="ic" src="asset:a019.b64:image/jpeg" alt="Logo do CheckFilms: claquete preta e dourada" loading="lazy">
+        <h3>CheckFilms</h3><span class="cat">Séries e filmes · v1.9 · 561 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Diário de séries e filmes: acompanhando, concluídos e o que ver depois.</p>
+        <a class="dl-btn" href="asset:a042.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="dia">
+        <span class="mono" aria-hidden="true">TR</span>
+        <h3>TimeRun</h3><span class="cat">Treino · 108 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Cronômetro de rounds para treino e luta, com descanso e contagem bem visível.</p>
+        <a class="dl-btn" href="asset:a043.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="dia">
+        <img class="ic" src="asset:a020.b64:image/png" alt="Logo do MyList: carrinho verde com check" loading="lazy">
+        <h3>MyList</h3><span class="cat">Lista de compras · v1.9 · 133 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Lista de compras rápida de montar e conferir no mercado, com uma mão só.</p>
+        <a class="dl-btn" href="asset:a044.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="dia">
+        <span class="mono" aria-hidden="true">WX</span>
+        <h3>WalletX</h3><span class="cat">Gastos mensais · 59 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Controle dos gastos do mês em uma tela limpa e direta.</p>
+        <a class="dl-btn" href="asset:a045.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="dia">
+        <span class="mono" aria-hidden="true">SR</span>
+        <h3>Sem Rateio</h3><span class="cat">Divisor de contas · 83 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Dividiu a conta do rolê? Calcula quanto cada um deve, sem discussão.</p>
+        <a class="dl-btn" href="asset:a046.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="dia">
+        <img class="ic" src="asset:a021.b64:image/jpeg" alt="Logo do My Keys" loading="lazy">
+        <h3>My Keys</h3><span class="cat">Cofre de senhas · 186 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Suas senhas guardadas em um cofre preto e cromado, fácil de achar.</p>
+        <a class="dl-btn" href="asset:a047.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="trabalho">
+        <img class="ic" src="asset:a022.b64:image/jpeg" alt="Logo do NakApi" loading="lazy">
+        <h3>NakApi</h3><span class="cat">Kit do criador · 169 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Ferramentas para quem cria conteúdo e produtos digitais, em um app só.</p>
+        <a class="dl-btn" href="asset:a048.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="midia">
+        <span class="mono" aria-hidden="true">HN</span>
+        <h3>Hub Nexora</h3><span class="cat">Universo Nexora · 239 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Central do universo Nexora, do livro Deluxe and Water.</p>
+        <a class="dl-btn" href="asset:a049.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="trabalho">
+        <span class="mono" aria-hidden="true">Cé</span>
+        <h3>Células</h3><span class="cat">Células e discipulado · 46 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Células e discipulado com login, papéis e convite pelo WhatsApp.</p>
+        <a class="dl-btn" href="asset:a050.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="trabalho">
+        <img class="ic" src="asset:a023.b64:image/jpeg" alt="Logo do Leitor e Conversor PDF" loading="lazy">
+        <h3>Leitor e Conversor PDF</h3><span class="cat">Documentos · v1.9.1 · 265 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Leia e converta PDFs direto no celular, sem programa pesado.</p>
+        <a class="dl-btn" href="asset:a051.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="jogo">
+        <img class="ic" src="asset:a013.b64:image/jpeg" alt="Logo do Cuzinho e Cuzão Online" loading="lazy">
+        <h3>Cuzinho e Cuzão Online</h3><span class="cat">Jogo · 202 KB</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Jogo de cartas multiplayer, cada um no próprio celular.</p>
+        <a class="dl-btn" href="asset:a052.b64:application/octet-stream" download data-hover>⬇ Baixar APK</a>
+      </article>
+      <article class="store-card" data-cat="dia">
+        <img class="ic" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMjI4IiBoZWlnaHQ9IjIyOCIgcng9IjY2IiBmaWxsPSIjMTMxMzEzIiBzdHJva2U9IiMyYzJjMmMiIHN0cm9rZS13aWR0aD0iMiIvPjxwb2x5bGluZSBwb2ludHM9IjYxLDc0IDEyMCwxNDIgMTc5LDc0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9Ijg2IiB5PSI4NCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjcyIiByeD0iNy41IiBmaWxsPSIjOWE5YTlhIi8+PHJlY3QgeD0iMTM5IiB5PSI4NCIgd2lkdGg9IjE1IiBoZWlnaHQ9IjcyIiByeD0iNy41IiBmaWxsPSIjOWE5YTlhIi8+PHJlY3QgeD0iNDgiIHk9IjYwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTIwIiByeD0iMTMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxNjYiIHk9IjYwIiB3aWR0aD0iMjYiIGhlaWdodD0iMTIwIiByeD0iMTMiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4K" alt="Logo do MyGym" loading="lazy">
+        <h3>MyGym</h3><span class="cat">Academia · Em publicação</span><span class="seal">Grátis • Sem anúncios</span>
+        <p>Treinos organizados em visual preto, branco e cinza.</p>
+        <span class="soon">Em publicação</span>
+      </article>
+    </div>
+    <p class="protect"><b>© 2026 NakSource — direitos reservados.</b> Download gratuito para uso pessoal. Proibido revender, redistribuir ou copiar o código sem autorização. Os jogos, apps e sites autorais têm código, visual e identidade próprios; licença comercial negociada caso a caso.</p>
+  </div>
+</section>
+
+<!-- ============ FORMAÇÃO & CERTIFICADOS ============ -->
+<section class="formacao" id="formacao" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">07 — Formação &amp; certificados</p><h2>Estudo <em>de verdade</em></h2></div>
+      <p>Formação técnica e certificados que sustentam o trabalho — design, dados, IA e segurança.</p>
+    </div>
+    <div class="form-blocks">
+      <article class="form-block reveal">
+        <p class="when">2020–2023 · Loop Informática · 384 horas</p>
+        <div>
+          <h3>Informática e design</h3>
+          <ul>
+            <li>Office e rotinas de secretariado</li>
+            <li>Sony Vegas, FrontPage, Access, Linux e segurança</li>
+            <li>Corel Draw, Photoshop, InDesign e AutoCAD</li>
+            <li>Hardware, formatação, virtualização, redes e internet</li>
+          </ul>
+        </div>
+      </article>
+      <article class="form-block reveal">
+        <p class="when">Cisco · Networking Academy</p>
+        <div>
+          <h3>Dados, IA e cibersegurança</h3>
+          <ul>
+            <li>Data Analytics Essentials</li>
+            <li>Introduction to Modern AI</li>
+            <li>Introduction to Cybersecurity</li>
+            <li>Cisco Packet Tracer</li>
+            <li>Greenhouse Gas Accounting for IT</li>
+          </ul>
+        </div>
+      </article>
+      <article class="form-block reveal">
+        <p class="when">EV.G · Escola Virtual de Governo</p>
+        <div>
+          <h3>Privacidade e Segurança da Informação<span class="grade">Nota final 100</span></h3>
+          <p class="desc">Formação para Gestor de TIC do SISP — privacidade, proteção de dados e segurança da informação.</p>
+        </div>
+      </article>
+      <article class="form-block reveal">
+        <p class="when">Escola Virtual · Formação complementar</p>
+        <div>
+          <h3>Banco de dados, IA e gestão</h3>
+          <p class="desc">Administrando Banco de Dados, inteligência artificial e comunicação, comunicação empresarial, contabilidade e análise de balanços.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="serv" id="servicos" data-dot>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">08 — Serviços</p><h2>O que eu <em>faço</em></h2></div>
+      <p>Toca em cada item pra abrir. Site de cliente é o foco do freelance — o resto é o que eu já construo todo dia.</p>
+    </div>
+    <div class="acc" id="acc">
+      <div class="acc-item">
+        <button class="acc-btn" data-hover><span class="n">01</span><span class="t">Sites que impressionam</span><span class="plus">+</span></button>
+        <div class="acc-body"><div class="in">Site institucional, landing page ou portfólio com <b>animação por rolagem</b>, visual limpo e carregamento rápido. Do layout ao ar, sem enrolação — igual a este aqui que você está rolando.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" data-hover><span class="n">02</span><span class="t">Apps sem anúncio</span><span class="plus">+</span></button>
+        <div class="acc-body"><div class="in">App Android direto ao ponto: <b>tema escuro, vários idiomas e zero anúncio</b>. Já são 12 publicados na minha mini-loja, do player de música ao cofre de senhas.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" data-hover><span class="n">03</span><span class="t">Jogos</span><span class="plus">+</span></button>
+        <div class="acc-body"><div class="in">Jogo de cartas, truco, pife, memória e o que mais inventarem: <b>bots que jogam de verdade</b>, modo online e visual com identidade própria pra cada jogo.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" data-hover><span class="n">04</span><span class="t">Logo &amp; identidade</span><span class="plus">+</span></button>
+        <div class="acc-body"><div class="in">Logo com presença — cromada, escura, minimalista, do jeito que o projeto pede. <b>Logo primeiro, nome depois</b>, e o resto do visual nasce dela.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESSO ============ -->
+<section class="proc" id="processo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="idx">09 — Processo</p><h2>Como <em>nasce</em></h2></div>
+    </div>
+    <div class="steps">
+      <div class="rail"><i id="rail-fill"></i></div>
+      <div class="step reveal"><span class="dot">01</span><div><h3>Ideia</h3><p>Tudo começa com uma vontade real: um app que eu queria usar, um site que precisava existir, uma história que precisava ser contada.</p></div></div>
+      <div class="step reveal"><span class="dot">02</span><div><h3>Visual</h3><p>Logo, cor e movimento primeiro. Preto como base, detalhe que chama o olho e nada de enfeite que atrapalha.</p></div></div>
+      <div class="step reveal"><span class="dot">03</span><div><h3>Construção</h3><p>Código direto, tela por tela, testando no celular de verdade. Se eu não consigo usar, não está pronto.</p></div></div>
+      <div class="step reveal"><span class="dot">04</span><div><h3>Refino</h3><p>Caça aos bugs, ajuste fino de menu, tradução e animação. É aqui que o projeto vira “quase perfeito”.</p></div></div>
+      <div class="step reveal"><span class="dot">05</span><div><h3>No ar</h3><p>Publicado, baixável e em uso. Projeto bom é projeto aberto todo dia — não print guardado na galeria.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="contato" id="contato" data-dot>
+  <div class="wrap">
+    <p class="hello">Tem uma ideia?</p>
+    <h2 id="cta-title">Bora <em>criar</em></h2>
+    <p>Site, app, jogo ou identidade visual: me chama que a gente tira do papel e coloca na tela — bonito, rápido e funcionando.</p>
+    <a class="big-mail magnetic" href="mailto:viryanxy@gmail.com?subject=Quero%20um%20projeto%20com%20a%20NakSource" data-hover>viryanxy@gmail.com ↗</a>
+    <div class="cta-row" style="justify-content:center;margin-top:2rem">
+      <a class="btn solid magnetic" href="mailto:viryanxy@gmail.com?subject=Quero%20um%20projeto%20com%20a%20NakSource" data-hover>Pedir um projeto</a>
+      <a class="btn magnetic" href="https://www.99freelas.com.br/user/victor.ryan" target="_blank" rel="noopener" data-hover>99Freelas ↗</a>
+      <a class="btn magnetic" href="https://www.workana.com/freelancer/9b129214ebe9c135e7bd030b551090f1" target="_blank" rel="noopener" data-hover>Workana ↗</a>
+      <a class="btn magnetic" href="#inicio" data-hover>Voltar ao topo ↑</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>NakSource</b> — Victor Ryan Severino de Morais</span>
+    <span>Toledo-PR · © 2026 · Todos os direitos reservados</span>
+  </div>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Logo ampliada">
+  <button id="lb-close" aria-label="Fechar">✕</button>
+  <div>
+    <img id="lb-img" alt="">
+    <p class="cap"><span id="lb-cap"></span><span id="lb-sub"></span></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGsap = typeof window.gsap !== "undefined";
+  if (hasGsap && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+
+  /* marquee content */
+  var words = ["Sites","Apps","Jogos","Logos","Nexora","Sem anúncio","NakSource"];
+  var track = document.getElementById("mq-track");
+  var seq = words.map(function(w){return "<span>"+w+" ✦</span>"}).join("");
+  track.innerHTML = seq + seq + seq + seq;
+
+  /* split hero name into letters */
+  document.querySelectorAll(".split").forEach(function(el){
+    var txt = el.textContent; el.textContent = "";
+    txt.split("").forEach(function(ch){
+      var s = document.createElement("span");
+      s.textContent = ch; s.style.display = "inline-block"; s.className = "ltr";
+      el.appendChild(s);
+    });
+  });
+
+  /* word split for sobre */
+  var big = document.getElementById("big-text");
+  var highlight = ["apps","jogos","sites","livro","bonito,","rápido","funcionando"];
+  big.innerHTML = big.textContent.trim().split(/\s+/).map(function(w){
+    var cls = highlight.indexOf(w.toLowerCase()) > -1 ? "w hl" : "w";
+    return '<span class="'+cls+'">'+w+"</span>";
+  }).join(" ");
+
+  /* preloader */
+  var loader = document.getElementById("loader"),
+      loadNum = document.getElementById("load-num"),
+      loadBar = document.getElementById("load-bar"),
+      p = 0;
+  var tick = setInterval(function(){
+    p = Math.min(100, p + Math.random()*22 + 12);
+    loadNum.textContent = Math.floor(p);
+    loadBar.style.width = p + "%";
+    if (p >= 100){
+      clearInterval(tick);
+      setTimeout(function(){ loader.classList.add("done"); heroIntro(); }, 220);
+    }
+  }, reduced ? 10 : 60);
+  setTimeout(function(){ loader.classList.add("done"); }, 4000); /* safety */
+
+  function heroIntro(){
+    if (!hasGsap || reduced) return;
+    var tl = gsap.timeline({defaults:{ease:"power3.out"}});
+    tl.from("#ghost",{yPercent:26,opacity:0,duration:1.1})
+      .from(".hero .ltr",{yPercent:110,opacity:0,stagger:.045,duration:.8},"-=.7")
+      .from("#ouro",{scale:.55,opacity:0,rotate:-14,duration:1.1,ease:"back.out(1.4)"},"-=.6")
+      .from(".hero .hello, .hero .role, .hero .bio, .hero .cta-row",{y:26,opacity:0,stagger:.09,duration:.7},"-=.7")
+      .from(".stat",{x:36,opacity:0,stagger:.1,duration:.6},"-=.5")
+      .from(".scroll-hint",{opacity:0,duration:.6},"-=.3");
+  }
+
+  /* counters */
+  function runCounters(){
+    document.querySelectorAll(".count").forEach(function(el){
+      var to = +el.dataset.to, start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var k = Math.min(1,(ts-start)/1400);
+        el.textContent = Math.floor(to * (1-Math.pow(1-k,3)));
+        if (k < 1) requestAnimationFrame(step); else el.textContent = to;
+      }
+      if (reduced) el.textContent = to; else requestAnimationFrame(step);
+    });
+  }
+  setTimeout(runCounters, reduced ? 50 : 700);
+
+  if (hasGsap && window.ScrollTrigger && !reduced){
+    /* hero scroll zoom (referência 3D) */
+    gsap.timeline({scrollTrigger:{trigger:".hero",start:"top top",end:"+=85%",scrub:1,pin:true,anticipatePin:1}})
+      .to("#ouro",{scale:1.38,rotate:5,yPercent:4,ease:"none"},0)
+      .to("#ghost",{letterSpacing:".14em",scale:1.12,opacity:.25,ease:"none"},0)
+      .to(".hero-left",{x:-70,opacity:0,ease:"none"},0)
+      .to(".stats",{x:70,opacity:0,ease:"none"},0)
+      .to(".scroll-hint",{opacity:0,ease:"none"},0);
+
+    /* mouse parallax no hero */
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("pointermove",function(e){
+      var r = hero.getBoundingClientRect();
+      var dx = (e.clientX - r.left)/r.width - .5, dy = (e.clientY - r.top)/r.height - .5;
+      gsap.to("#ouro",{x:dx*26,duration:.6,ease:"power2.out",overwrite:"auto"});
+      gsap.to("#ghost",{x:dx*-34,duration:.8,ease:"power2.out",overwrite:"auto"});
+    });
+
+    /* sobre: palavra por palavra */
+    gsap.to("#big-text .w",{opacity:1,stagger:.06,ease:"none",
+      scrollTrigger:{trigger:".sobre",start:"top 72%",end:"center 45%",scrub:1}});
+
+    /* projetos: pilha que encolhe */
+    var cards = gsap.utils.toArray(".card");
+    cards.forEach(function(card,i){
+      card.style.top = (76 + i*14) + "px";
+      if (i === cards.length-1) return;
+      gsap.to(card,{scale:.92,filter:"brightness(.62)",rotate:-1.2,ease:"none",
+        scrollTrigger:{trigger:cards[i+1],start:"top 70%",end:"top top+=120",scrub:1}});
+    });
+
+    /* processo: linha desenhando */
+    gsap.to("#rail-fill",{scaleY:1,ease:"none",
+      scrollTrigger:{trigger:".steps",start:"top 75%",end:"bottom 55%",scrub:1}});
+
+    /* contato: título desliza */
+    gsap.from("#cta-title",{xPercent:-6,opacity:.25,ease:"none",
+      scrollTrigger:{trigger:".contato",start:"top bottom",end:"center center",scrub:1}});
+
+    /* reveals */
+    gsap.utils.toArray(".reveal").forEach(function(el){
+      gsap.from(el,{y:56,opacity:0,duration:.9,ease:"power3.out",
+        scrollTrigger:{trigger:el,start:"top 88%"}});
+    });
+    gsap.utils.toArray(".sec-head").forEach(function(el){
+      gsap.from(el,{y:40,opacity:0,duration:.8,ease:"power3.out",
+        scrollTrigger:{trigger:el,start:"top 90%"}});
+    });
+  } else {
+    document.querySelectorAll("#big-text .w").forEach(function(w){w.style.opacity=1});
+    document.getElementById("rail-fill").style.transform = "scaleY(1)";
+    document.querySelectorAll(".card").forEach(function(c,i){c.style.top=(76+i*14)+"px"});
+  }
+
+  /* progress bar + dots */
+  var progress = document.getElementById("progress");
+  window.addEventListener("scroll",function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max>0 ? (h.scrollTop/max)*100 : 0) + "%";
+  },{passive:true});
+
+  var dotBtns = document.querySelectorAll("#dots button");
+  dotBtns.forEach(function(b){
+    b.addEventListener("click",function(){
+      document.getElementById(b.dataset.to).scrollIntoView({behavior:reduced?"auto":"smooth"});
+    });
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        dotBtns.forEach(function(b){b.classList.toggle("on",b.dataset.to===en.target.id)});
+      }
+    });
+  },{rootMargin:"-45% 0px -45% 0px"});
+  document.querySelectorAll("[data-dot]").forEach(function(s){io.observe(s)});
+
+  /* accordion */
+  document.querySelectorAll(".acc-item").forEach(function(item){
+    var btn = item.querySelector(".acc-btn"), body = item.querySelector(".acc-body");
+    btn.addEventListener("click",function(){
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".acc-item.open").forEach(function(o){
+        o.classList.remove("open"); o.querySelector(".acc-body").style.maxHeight = "0px";
+      });
+      if (!open){ item.classList.add("open"); body.style.maxHeight = body.scrollHeight + "px"; }
+    });
+  });
+
+  /* filtros (catálogo + lojinha) */
+  document.querySelectorAll(".filters[data-filter-for]").forEach(function(group){
+    var grid = document.querySelector(group.dataset.filterFor);
+    if (!grid) return;
+    group.querySelectorAll("button[data-filter]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        group.querySelectorAll("button[data-filter]").forEach(function(b){
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        var f = btn.dataset.filter;
+        grid.querySelectorAll("[data-cat]").forEach(function(item){
+          item.classList.toggle("hide", f !== "all" && item.dataset.cat !== f);
+        });
+        if (window.ScrollTrigger) ScrollTrigger.refresh();
+      });
+    });
+  });
+
+  /* lightbox (logos, conceitos, jogos, arte, 404) */
+  var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lb-img");
+  document.querySelectorAll("[data-full]").forEach(function(card){
+    card.addEventListener("click",function(){
+      lbImg.src = card.dataset.full;
+      var inner = card.querySelector("img");
+      lbImg.alt = inner ? inner.alt : (card.dataset.cap || "");
+      document.getElementById("lb-cap").textContent = card.dataset.cap || "";
+      document.getElementById("lb-sub").textContent = card.dataset.sub || "";
+      lb.classList.add("open");
+    });
+  });
+  function closeLb(){ lb.classList.remove("open"); lbImg.removeAttribute("src"); }
+  document.getElementById("lb-close").addEventListener("click",closeLb);
+  lb.addEventListener("click",function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeLb(); });
+
+  /* cursor + magnetic */
+  var cursor = document.getElementById("cursor");
+  window.addEventListener("pointermove",function(e){
+    cursor.style.left = e.clientX+"px"; cursor.style.top = e.clientY+"px";
+  },{passive:true});
+  document.querySelectorAll("[data-hover],a,button").forEach(function(el){
+    el.addEventListener("pointerenter",function(){cursor.classList.add("big")});
+    el.addEventListener("pointerleave",function(){cursor.classList.remove("big")});
+  });
+  if (hasGsap && !reduced && window.matchMedia("(pointer:fine)").matches){
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove",function(e){
+        var r = el.getBoundingClientRect();
+        gsap.to(el,{x:(e.clientX-r.left-r.width/2)*.28,y:(e.clientY-r.top-r.height/2)*.28,duration:.4});
+      });
+      el.addEventListener("pointerleave",function(){gsap.to(el,{x:0,y:0,duration:.5,ease:"elastic.out(1,.45)"})});
+    });
+    /* tilt nas logos */
+    document.querySelectorAll(".logo-card").forEach(function(card){
+      card.addEventListener("pointermove",function(e){
+        var r = card.getBoundingClientRect();
+        var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+        gsap.to(card,{rotateY:dx*7,rotateX:dy*-7,transformPerspective:900,duration:.45});
+      });
+      card.addEventListener("pointerleave",function(){gsap.to(card,{rotateX:0,rotateY:0,duration:.6})});
+    });
+  }
+})();
+</script>
+<script>
+/* Assets grandes ficam em assets/*.b64 (repo GitHub) e sao montados aqui. */
+(function(){var cache={};
+function load(name){if(!cache[name])cache[name]=fetch('assets/'+name).then(function(r){if(!r.ok)throw new Error(name);return r.text()});return cache[name]}
+document.querySelectorAll('[src^="asset:"],[href^="asset:"],[data-full^="asset:"]').forEach(function(el){
+ ['src','href','data-full'].forEach(function(attr){var v=el.getAttribute(attr);if(!v||v.indexOf('asset:')!==0)return;
+  var p=v.split(':');var name=p[1],mime=p.slice(2).join(':');
+  if(attr==='href'){el.addEventListener('click',function(ev){if(el.dataset.ready)return;ev.preventDefault();load(name).then(function(b){el.href='data:'+mime+';base64,'+b.trim();el.dataset.ready='1';el.click()})})}
+  else load(name).then(function(b){el.setAttribute(attr,'data:'+mime+';base64,'+b.trim())}).catch(function(){});
+ });});
+})();
+</script>
+</body>
+</html>
