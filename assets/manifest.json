@@ -278,5 +278,13 @@
  "a070.b64": {
   "mime": "image/jpeg",
   "bytes_b64": 129388
+ },
+ "a071.b64": {
+  "mime": "image/jpeg",
+  "bytes_b64": 50128
+ },
+ "a072.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 334980
  }
 }
