@@ -157,11 +157,11 @@
  },
  "a040.b64": {
   "mime": "image/jpeg",
-  "bytes_b64": 252456
+  "bytes_b64": 1076076
  },
  "a041.b64": {
   "mime": "application/octet-stream",
-  "bytes_b64": 1166484
+  "bytes_b64": 1221100
  },
  "a042.b64": {
   "mime": "application/octet-stream",
@@ -264,8 +264,8 @@
   "bytes_b64": 92428
  },
  "a067.b64": {
-  "mime": "image/jpeg",
-  "bytes_b64": 196040
+  "mime": "image/webp",
+  "bytes_b64": 609988
  },
  "a068.b64": {
   "mime": "image/jpeg",
@@ -286,5 +286,45 @@
  "a072.b64": {
   "mime": "application/octet-stream",
   "bytes_b64": 334980
+ },
+ "a073.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 178924
+ },
+ "a074.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 184448
+ },
+ "a075.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 261922
+ },
+ "a076.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 256390
+ },
+ "a077.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 217651
+ },
+ "a078.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 245318
+ },
+ "a079.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 239791
+ },
+ "a080.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 245322
+ },
+ "a081.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 217655
+ },
+ "a082.b64": {
+  "mime": "application/octet-stream",
+  "bytes_b64": 189992
  }
 }
