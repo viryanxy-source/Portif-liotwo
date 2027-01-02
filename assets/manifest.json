@@ -326,5 +326,41 @@
  "a082.b64": {
   "mime": "application/octet-stream",
   "bytes_b64": 189992
+ },
+ "a083.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 405236
+ },
+ "a084.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 400216
+ },
+ "a085.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 786608
+ },
+ "a086.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 298800
+ },
+ "a087.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 586776
+ },
+ "a088.b64": {
+  "mime": "image/jpeg",
+  "bytes_b64": 1424108
+ },
+ "a089.b64": {
+  "mime": "image/jpeg",
+  "bytes_b64": 753960
+ },
+ "a090.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 880352
+ },
+ "a091.b64": {
+  "mime": "image/webp",
+  "bytes_b64": 1382288
  }
 }
